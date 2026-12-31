@@ -1,0 +1,16 @@
+{
+  "name": "bedrock-server-distroless",
+  "private": true,
+  "scripts": {
+    "lint": "textlint ../README.ja.md ../docs/ja",
+    "lint:fix": "textlint --fix ../README.ja.md ../docs/ja"
+  },
+  "devDependencies": {
+    "@textlint-ja/textlint-rule-preset-ai-writing": "^1.7.3",
+    "textlint": "^16.2.5",
+    "textlint-rule-ja-hiraku": "^1.4.0",
+    "textlint-rule-preset-ja-spacing": "^3.1.0",
+    "textlint-rule-preset-ja-technical-writing": "^12.1.0",
+    "textlint-rule-prh": "^6.1.1"
+  }
+}

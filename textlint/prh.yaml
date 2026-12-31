@@ -1,0 +1,28 @@
+version: 1
+rules:
+  - expected: Docker
+  - expected: GitHub
+  - expected: JavaScript
+  - expected: Minecraft
+  - expected: Renovate
+  - expected: ShellCheck
+  - expected: Trivy
+
+  # Words that ja-hiraku misses, at least in some sentences
+  - expected: おこな$1
+    # Skip compounds such as 実行 and counters such as 2行
+    pattern: /(?<![一-龠0-9])行([わいうえおっ])/
+    specs:
+      - from: 確認を行っています
+        to: 確認をおこなっています
+      - from: 実行います
+        to: 実行います
+  - expected: あらかじめ
+    pattern: 予め
+  - expected: ほとんど
+    pattern: 殆ど
+  - expected: $1とおり
+    pattern: /([たるの])通り/
+    specs:
+      - from: 設定した通りに動く
+        to: 設定したとおりに動く

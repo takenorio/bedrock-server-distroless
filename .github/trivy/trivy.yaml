@@ -1,0 +1,11 @@
+exit-code: 1
+scan:
+  disable-telemetry: true
+  scanners:
+    - misconfig
+    - secret
+secret:
+  config: .github/trivy/trivy-secret.yaml
+severity:
+  - HIGH
+  - CRITICAL

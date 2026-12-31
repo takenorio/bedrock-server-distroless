@@ -1,0 +1,12 @@
+# Bedrock Dedicated Server
+config/*
+!config/.keep
+
+# Docker Compose
+compose.override.yaml
+
+# Node.js
+node_modules
+
+# macOS
+.DS_Store

@@ -1,0 +1,29 @@
+{
+  "rules": {
+    "preset-ja-technical-writing": {
+      "no-mix-dearu-desumasu": {
+        "preferInHeader": "",
+        "preferInBody": "",
+        "preferInList": "",
+        "strict": true
+      }
+    },
+    "@textlint-ja/preset-ai-writing": true,
+    "preset-ja-spacing": {
+      "ja-space-between-half-and-full-width": {
+        "space": "never"
+      },
+      "ja-space-around-code": {
+        "before": false,
+        "after": false
+      },
+      "ja-space-around-link": false
+    },
+    "ja-hiraku": true,
+    "prh": {
+      "rulePaths": [
+        "./prh.yaml"
+      ]
+    }
+  }
+}

@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: hadolint
+        uses: hadolint/hadolint-action@v3.5.0
+
+      - name: ShellCheck
+        shell: bash
+        run: shellcheck setup.sh
+
+      - name: ryl
+        uses: owenlamont/ryl-action@v0.31.0
+
+      - name: arbitre
+        uses: jdx/arbitre@v3.1.0
+        with:
+          profile: pedantic
+          strict-exit: "true"
+
+      - name: Trivy
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: fs
+          trivy-config: .github/trivy/trivy.yaml
+          cache: false

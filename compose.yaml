@@ -1,0 +1,34 @@
+services:
+  bedrock:
+    build: .
+    image: bedrock-server
+    platform: linux/amd64
+    stdin_open: true
+    tty: true
+    ports:
+      - "19132:19132/tcp"
+      - "19132:19132/udp"
+    volumes:
+      - keys:/opt/bedrock/keys
+      - worlds:/opt/bedrock/worlds
+      - type: bind
+        source: ./config/server.properties
+        target: /opt/bedrock/server.properties
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./config/allowlist.json
+        target: /opt/bedrock/allowlist.json
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./config/permissions.json
+        target: /opt/bedrock/permissions.json
+        bind:
+          create_host_path: false
+    restart: on-failure
+
+volumes:
+  keys:
+  worlds:
