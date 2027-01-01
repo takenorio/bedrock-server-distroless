@@ -22,7 +22,11 @@ RUN apt-get -qq update \
         | xargs curl -fsSL -A "$USER_AGENT" -o bedrock-server.zip \
     && unzip -q bedrock-server.zip -d bedrock \
     && chmod +x bedrock/bedrock_server \
-    && mkdir lib lib64 bedrock/keys bedrock/worlds \
+    && mkdir lib lib64 bedrock/access bedrock/keys bedrock/worlds \
+    # A volume can only be mounted on a directory, but the server reads and writes these files
+    # next to its executable. Keep them in a directory of their own and link to them.
+    && mv bedrock/allowlist.json bedrock/permissions.json bedrock/access \
+    && ln -s access/allowlist.json access/permissions.json bedrock \
     # Copy only the shared libraries that the server needs, because the final image has none.
     # ldd prints "libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x...)", and grep extracts the path.
     && ldd bedrock/bedrock_server > ldd.txt \

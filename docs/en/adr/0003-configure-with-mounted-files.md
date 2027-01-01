@@ -2,7 +2,7 @@
 
 English | [日本語](../../ja/adr/0003-configure-with-mounted-files.md)
 
-- Status: Accepted
+- Status: Superseded by [0006](0006-store-allowlist-and-permissions-in-a-volume.md)
 - Date: 2027-01-01
 
 ## Context

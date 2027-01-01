@@ -14,7 +14,7 @@ Read the related record before making a change:
 | --- | --- |
 | Adding a feature | `docs/en/adr/0001-use-docker-only-for-portability.md` |
 | Base image, libraries, paths, or user | `docs/en/adr/0002-use-distroless-static-with-copied-libraries.md` |
-| Settings, volumes, startup, or shutdown | `docs/en/adr/0003-configure-with-mounted-files.md` |
+| Settings, volumes, startup, or shutdown | `docs/en/adr/0006-store-allowlist-and-permissions-in-a-volume.md` |
 | Server download or version | `docs/en/adr/0004-build-the-latest-server-locally.md` |
 | Workflows, actions, or Renovate | `docs/en/adr/0005-check-and-update-with-ci-and-renovate.md` |
 
