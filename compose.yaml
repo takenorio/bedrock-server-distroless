@@ -9,6 +9,7 @@ services:
       - "19132:19132/tcp"
       - "19132:19132/udp"
     volumes:
+      - access:/opt/bedrock/access
       - keys:/opt/bedrock/keys
       - worlds:/opt/bedrock/worlds
       - type: bind
@@ -17,18 +18,9 @@ services:
         read_only: true
         bind:
           create_host_path: false
-      - type: bind
-        source: ./config/allowlist.json
-        target: /opt/bedrock/allowlist.json
-        bind:
-          create_host_path: false
-      - type: bind
-        source: ./config/permissions.json
-        target: /opt/bedrock/permissions.json
-        bind:
-          create_host_path: false
     restart: on-failure
 
 volumes:
+  access:
   keys:
   worlds:

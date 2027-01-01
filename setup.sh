@@ -92,13 +92,3 @@ script-debugger-auto-attach=disabled
 #enable-editor-network-metrics=true
 #convert-world-to-editor-project=false
 EOM
-
-create config/allowlist.json << 'EOM'
-[
-  { "ignoresPlayerLimit": false, "name": "<gamertag>" }
-]
-EOM
-
-create config/permissions.json << 'EOM'
-[]
-EOM

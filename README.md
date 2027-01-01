@@ -16,7 +16,7 @@ That is its only purpose. If your machine can run the official server natively, 
 
 - The image contains only the server and the shared libraries it needs, on top of a [distroless](https://github.com/GoogleContainerTools/distroless) base.
 - The server runs as a non-root user.
-- You configure the server with its own settings files.
+- You configure the server with its own settings file and console commands.
 
 No prebuilt image is provided. You build it yourself, and the build downloads the latest server from the official site.
 The server software is subject to the [Minecraft EULA](https://www.minecraft.net/en-us/eula). Do not redistribute the image.
@@ -34,27 +34,20 @@ You need:
 
 ## Getting started
 
-### 1. Create the settings files
+### 1. Create the settings file
 
 ```bash
 ./setup.sh
 ```
 
-This creates the following three files in the `config` directory. Files that already exist are not changed.
+This creates `config/server.properties`. If the file already exists, it is not changed.
 
-| File | Contents |
-| --- | --- |
-| `server.properties` | Server settings |
-| `allowlist.json` | Players who may join |
-| `permissions.json` | Permissions, such as operators |
+### 2. Edit the settings file
 
-### 2. Edit the settings files
+In `config/server.properties`, uncomment `server-public-ip` and set it to the local IP address of the machine that runs Docker, for example `server-public-ip=192.168.1.10`.
 
-- In `server.properties`, uncomment `server-public-ip` and set it to the local IP address of the machine that runs Docker, for example `server-public-ip=192.168.1.10`.
-  - Despite its name, this is the address that the server tells players to connect to. Do not use your global IP address.
-  - Without it, the server tells players its address inside the container, which they cannot reach.
-- In `allowlist.json`, replace `<gamertag>` with the gamertag of a player who may join. Add one entry for each player.
-- Leave `permissions.json` as it is. The server writes to it when you add an operator.
+- Despite its name, this is the address that the server tells players to connect to. Do not use your global IP address.
+- Without it, the server tells players its address inside the container, which they cannot reach.
 
 ### 3. Start the server
 
@@ -62,15 +55,16 @@ This creates the following three files in the `config` directory. Files that alr
 docker compose up -d --build
 ```
 
-### 4. Save the server's identity key
+### 4. Set up the server in the console
 
-Open the [console](#console) and run:
+Open the [console](#console). Allow each player to join, and save the server's identity key:
 
 ```text
+allowlist add <gamertag>
 serveridentity save
 ```
 
-You need to do this only once. Without a saved key, the server gets a new identity each time it starts, and players have to trust it again.
+You need to do this only once. The allowlist is empty at first, so nobody can join until you add a player. Without a saved key, the server gets a new identity each time it starts, and players have to trust it again.
 
 ### 5. Connect
 
@@ -83,7 +77,7 @@ curl http://192.168.1.10:19132/v1/join
 ```
 
 If it does not, check that the firewall allows port `19132` for **both TCP and UDP**. TCP starts the connection, and UDP carries the gameplay.
-If it does, check `server-public-ip`, UDP port `19132`, and `allowlist.json`.
+If it does, check `server-public-ip`, UDP port `19132`, and the allowlist (`allowlist list`).
 
 ## Console
 
@@ -96,6 +90,8 @@ To leave the console, press `Ctrl-P`, then `Ctrl-Q`. **`Ctrl-C` does not detach.
 | Command | Description |
 | --- | --- |
 | `allowlist add <gamertag>` | Allow a player to join |
+| `allowlist remove <gamertag>` | Remove a player from the allowlist |
+| `allowlist list` | Show the allowlist |
 | `op <gamertag>` | Make a connected player an operator |
 | `serveridentity save` | Save the server's identity key |
 | `stop` | Save the world and stop the server |
@@ -137,9 +133,15 @@ docker compose up -d
 
 ## Data
 
-The world and the identity key are stored in the Docker volumes `worlds` and `keys`. They are kept when you update the server or remove the container.
+The server's data is stored in Docker volumes, which are kept when you update the server or remove the container.
 
-> **Warning:** `docker compose down -v` deletes both volumes.
+| Volume | Contents |
+| --- | --- |
+| `access` | Allowlist and permissions, such as operators |
+| `keys` | Identity key |
+| `worlds` | World |
+
+> **Warning:** `docker compose down -v` deletes all of them.
 
 ## Contributing
 
